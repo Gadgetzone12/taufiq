@@ -1,0 +1,73 @@
+<!-- Seluruh konten sebelumnya tetap -->
+<!-- Tambahkan ini ke bagian <body> sebelum </body> -->
+
+<section class="form-box">
+  <h2>🛒 Keranjang Anda</h2>
+  <div id="keranjangList"></div>
+  <p><strong>Total:</strong> <span id="totalHarga">Rp 0</span></p>
+  <button id="checkoutBtn">Checkout</button>
+</section>
+
+<!-- Tambahkan ke bagian <script> -->
+<script>
+  const keranjang = JSON.parse(localStorage.getItem('keranjang')) || [];
+
+  function simpanKeranjang() {
+    localStorage.setItem('keranjang', JSON.stringify(keranjang));
+  }
+
+  function hitungTotal() {
+    const totalEl = document.getElementById('totalHarga');
+    let total = 0;
+    keranjang.forEach(item => total += item.harga);
+    totalEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+  }
+
+  function tampilkanKeranjang() {
+    const container = document.getElementById('keranjangList');
+    container.innerHTML = '';
+    keranjang.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.innerHTML = `${index + 1}. ${item.nama} - Rp ${item.harga.toLocaleString('id-ID')} <button onclick="hapusItem(${index})">Hapus</button>`;
+      container.appendChild(div);
+    });
+    hitungTotal();
+  }
+
+  function hapusItem(index) {
+    keranjang.splice(index, 1);
+    simpanKeranjang();
+    tampilkanKeranjang();
+  }
+
+  function tambahKeKeranjang(nama, harga) {
+    keranjang.push({ nama, harga });
+    simpanKeranjang();
+    tampilkanKeranjang();
+    alert(`Produk "${nama}" ditambahkan ke keranjang.`);
+  }
+
+  document.querySelectorAll('.produk-item').forEach(item => {
+    const nama = item.querySelector('h3').textContent;
+    const hargaStr = item.querySelector('p').textContent.replace(/Rp|\.|\s/g, '');
+    const harga = parseInt(hargaStr);
+    const tombol = item.querySelector('button');
+    tombol.addEventListener('click', () => tambahKeKeranjang(nama, harga));
+  });
+
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn){
+    checkoutBtn.addEventListener('click', () => {
+      if (keranjang.length === 0) {
+        alert('Keranjang kosong.');
+      } else {
+        alert('Checkout berhasil! Total belanja: ' + document.getElementById('totalHarga').textContent);
+        keranjang.length = 0;
+        simpanKeranjang();
+        tampilkanKeranjang();
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', tampilkanKeranjang);
+</script>

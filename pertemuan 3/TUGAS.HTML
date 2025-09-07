@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Penjualan</title>
+
+  <!-- ✅ CSS (DI SINI) -->
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+    header, footer {
+      background: #333;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+    nav.menu {
+      background: #eee;
+      padding: 10px;
+      text-align: center;
+    }
+    nav.menu a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .main {
+      display: flex;
+    }
+    .left, .right {
+      width: 20%;
+      background: #cfc;
+      padding: 10px;
+    }
+    .content {
+      width: 60%;
+      background: #eef;
+      padding: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+    .product {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+    marquee {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Website Penjualan Barang/Jasa</header>
+
+  <nav class="menu">
+    <a onclick="showPage('produk')">Produk</a>
+    <a onclick="showPage('transaksi')">Transaksi</a>
+    <a onclick="showPage('invoice')">Invoice</a>
+    <a onclick="showPage('kontak')">Kontak</a>
+    <a onclick="showPage('tentang')">Tentang</a>
+  </nav>
+
+  <marquee>Selamat datang di toko online kami!</marquee>
+
+  <div class="main">
+    <aside class="left">LEFT</aside>
+
+    <section class="content">
+      <!-- Halaman Produk -->
+      <div id="produk">
+        <h2>Produk</h2>
+        <div class="product">
+          <p><strong>Produk 1</strong></p>
+          <p>Harga: Rp50.000</p>
+          <button onclick="beli('Produk 1')">Beli</button>
+        </div>
+        <div class="product">
+          <p><strong>Produk 2</strong></p>
+          <p>Harga: Rp75.000</p>
+          <button onclick="beli('Produk 2')">Beli</button>
+        </div>
+      </div>
+
+      <!-- Halaman Transaksi -->
+      <div id="transaksi" class="hidden">
+        <h2>Form Transaksi</h2>
+        <form onsubmit="return buatInvoice()">
+          <label>Nama Produk:</label>
+          <input type="text" id="namaProduk" required />
+          <label>Jumlah:</label>
+          <input type="number" id="jumlahProduk" required />
+          <label>Nama Pembeli:</label>
+          <input type="text" id="namaPembeli" required />
+          <label>Alamat:</label>
+          <textarea id="alamatPembeli" required></textarea>
+          <button type="submit">Checkout</button>
+        </form>
+      </div>
+
+      <!-- Halaman Invoice -->
+      <div id="invoice" class="hidden">
+        <h2>Invoice</h2>
+        <div id="hasilInvoice">Belum ada transaksi.</div>
+      </div>
+
+      <!-- Halaman Kontak -->
+      <div id="kontak" class="hidden">
+        <h2>Kontak Kami</h2>
+        <p>Nama: [Isikan Nama Anda]</p>
+        <p>NIM: [Isikan NIM Anda]</p>
+        <p>Kelas: [Isikan Kelas Anda]</p>
+        <p>Email: contoh@email.com</p>
+      </div>
+
+      <!-- Halaman Tentang -->
+      <div id="tentang" class="hidden">
+        <h2>Tentang Kami</h2>
+        <p>Kami adalah penyedia barang dan jasa terpercaya.</p>
+      </div>
+    </section>
+
+    <aside class="right">RIGHT</aside>
+  </div>
+
+  <footer>© 2025 - Website Penjualan</footer>
+
+  <!-- ✅ JAVASCRIPT (DI SINI) -->
+  <script>
+    function showPage(pageId) {
+      const pages = ['produk', 'transaksi', 'invoice', 'kontak', 'tentang'];
+      pages.forEach(p => {
+        document.getElementById(p).classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function beli(namaProduk) {
+      alert("Anda memilih: " + namaProduk + ". Silakan lanjut ke halaman Transaksi.");
+      showPage('transaksi');
+      document.getElementById('namaProduk').value = namaProduk;
+    }
+
+    function buatInvoice() {
+      const nama = document.getElementById('namaPembeli').value;
+      const produk = document.getElementById('namaProduk').value;
+      const jumlah = document.getElementById('jumlahProduk').value;
+      const alamat = document.getElementById('alamatPembeli').value;
+
+      let harga = 0;
+      if (produk === "Produk 1") harga = 50000;
+      else if (produk === "Produk 2") harga = 75000;
+
+      const total = harga * jumlah;
+
+      document.getElementById('hasilInvoice').innerHTML = `
+        <p>Nama: ${nama}</p>
+        <p>Produk: ${produk}</p>
+        <p>Jumlah: ${jumlah}</p>
+        <p>Total Harga: Rp${total.toLocaleString()}</p>
+        <p>Alamat: ${alamat}</p>
+      `;
+      showPage('invoice');
+      return false;
+    }
+  </script>
+</body>
+</html>

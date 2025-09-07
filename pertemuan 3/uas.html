@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GadgetZone - Toko Handphone</title>
+  <style>
+    :root{
+      --primary:#2e86de;
+      --primary-dark:#1b4f72;
+      --accent:#ffeb3b;
+      --bg:#f4f4f4;
+      --card:#ffffff;
+      --radius:10px;
+      --shadow:0 2px 6px rgba(0,0,0,.1);
+      font-size:16px;
+      font-family:"Segoe UI",Arial,sans-serif;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    img{display:block;max-width:100%}
+
+    body{background:var(--bg);color:#333;line-height:1.6}
+    header,footer{background:var(--primary);color:#fff;text-align:center;padding:1.25rem;position:relative}
+    nav{background:var(--primary-dark);display:flex;justify-content:center;gap:1rem;padding:.75rem}
+    nav a{color:#fff;text-decoration:none;font-weight:600}
+    nav a:hover{text-decoration:underline}
+
+    .container{display:flex;gap:1.5rem;padding:1.25rem}
+    aside{flex:1;background:#e8f0fe;padding:1rem;border-radius:var(--radius)}
+    main{flex:3;display:grid;gap:1.5rem}
+
+    h1,h2,h3{text-align:center;color:var(--primary)}
+    ul{list-style:square inside}
+
+    .product,.produk-item{
+      background:var(--card);padding:1rem;border-radius:var(--radius);
+      box-shadow:var(--shadow);text-align:center
+    }
+    .product img,.produk-item img{height:200px;object-fit:cover;border-radius:var(--radius)}
+    button,.btn{
+      background:var(--primary);color:#fff;border:0;border-radius:var(--radius);
+      padding:.6rem 1.2rem;cursor:pointer;font-weight:600
+    }
+    button:hover,.btn:hover{background:var(--primary-dark)}
+
+    .produk-container{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem
+    }
+
+    .marquee{background:var(--accent);padding:.6rem;font-weight:700;color:#333;text-align:center}
+
+    .form-box{
+      background:var(--card);padding:1.5rem;border-radius:var(--radius);
+      box-shadow:var(--shadow);max-width:500px;margin:2rem auto;text-align:left
+    }
+    .form-box input, .form-box textarea{
+      width:100%;padding:.75rem;margin:.5rem 0;border:1px solid #ccc;border-radius:var(--radius);
+    }
+
+    .login-section{
+      max-width:400px;margin:2rem auto;background:#fff;padding:2rem;border-radius:var(--radius);
+      box-shadow:var(--shadow);text-align:left
+    }
+    .login-section input{
+      width:100%;padding:.75rem;margin:.5rem 0;border:1px solid #ccc;border-radius:var(--radius);
+    }
+
+    .hidden{opacity:0;transform:translateY(20px);transition:.6s all ease-out}
+    .show{opacity:1;transform:none}
+
+    .dark body{background:#121212;color:#e0e0e0}
+    .dark header,.dark footer{background:#000000}
+    .dark nav{background:#333}
+    .dark .product,.dark .produk-item,.dark .form-box,.dark .login-section{background:#1e1e1e;color:#eee}
+
+    @media(max-width:768px){
+      .container{flex-direction:column}
+      nav{flex-wrap:wrap}
+    }
+  </style>
+  <script>
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('themeToggle');
+      if (toggle){
+        toggle.addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme',
+            document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting){
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.2});
+
+      document.querySelectorAll('.product,.produk-item').forEach(card => {
+        card.classList.add('hidden');
+        observer.observe(card);
+      });
+
+      const beliButtons = document.querySelectorAll('button');
+      beliButtons.forEach(btn => {
+        if (btn.textContent.toLowerCase() === 'beli'){
+          btn.addEventListener('click', () => {
+            const produk = btn.parentElement.querySelector('h3').textContent;
+            alert(`Produk "${produk}" ditambahkan ke keranjang.`);
+          });
+        }
+      });
+
+      const form = document.querySelector('form');
+      if (form){
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          alert('Terima kasih! Pesanan Anda akan diproses 🙂');
+          form.reset();
+        });
+      }
+
+      const loginForm = document.getElementById('loginForm');
+      if (loginForm){
+        loginForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const user = loginForm.querySelector('#username').value;
+          alert(`Selamat datang, ${user}!`);
+          loginForm.reset();
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <h1>GadgetZone</h1>
+    <p>Solusi Kebutuhan Gadget Terbaru</p>
+    <button id="themeToggle">🌙 / ☀️</button>
+  </header>
+
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#produk">Produk</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="marquee">Promo Bulan Ini: Diskon hingga 30% untuk Semua Smartphone!</div>
+
+  <main class="container">
+    <aside>
+      <h2>Kategori</h2>
+      <ul>
+        <li>Android</li>
+        <li>iPhone</li>
+        <li>Accessories</li>
+      </ul>
+    </aside>
+
+    <section id="produk" class="produk-container">
+      <div class="produk-item">
+        <img src="https://via.placeholder.com/200x200?text=Samsung+S24" alt="Samsung S24" />
+        <h3>Samsung Galaxy S24</h3>
+        <p>Rp 13.999.000</p>
+        <button>Beli</button>
+      </div>
+      <div class="produk-item">
+        <img src="https://via.placeholder.com/200x200?text=iPhone+15" alt="iPhone 15" />
+        <h3>iPhone 15 Pro</h3>
+        <p>Rp 19.999.000</p>
+        <button>Beli</button>
+      </div>
+      <div class="produk-item">
+        <img src="https://via.placeholder.com/200x200?text=Xiaomi+13T" alt="Xiaomi 13T" />
+        <h3>Xiaomi 13T</h3>
+        <p>Rp 7.499.000</p>
+        <button>Beli</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="form-box">
+    <h2>Formulir Transaksi</h2>
+    <form>
+      <input type="text" placeholder="Nama Lengkap" required />
+      <input type="email" placeholder="Email" required />
+      <input type="text" placeholder="Alamat Pengiriman" required />
+      <textarea placeholder="Catatan Pesanan (opsional)"></textarea>
+      <button type="submit">Kirim Pesanan</button>
+    </form>
+  </section>
+
+  <section class="login-section">
+    <h2>Login Admin</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GadgetZone. Semua Hak Dilindungi.</p>
+    <p id="kontak">Kontak: gadgetzone@mail.com | +62 812 3456 7890</p>
+  </footer>
+</body>
+</html>

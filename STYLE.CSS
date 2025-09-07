@@ -1,0 +1,56 @@
+/* ===== Variabel warna & font ===== */
+:root{
+  --primary:#2e86de;
+  --primary-dark:#1b4f72;
+  --accent:#ffeb3b;
+  --bg:#f4f4f4;
+  --card:#ffffff;
+  --radius:10px;
+  --shadow:0 2px 6px rgba(0,0,0,.1);
+  font-size:16px;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+/* ===== Reset ringan ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+img{display:block;max-width:100%}
+
+/* ===== Struktur global ===== */
+body{background:var(--bg);color:#333;line-height:1.6}
+header,footer{background:var(--primary);color:#fff;text-align:center;padding:1.25rem}
+nav{background:var(--primary-dark);display:flex;justify-content:center;gap:1rem;padding:.75rem}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+
+.container{display:flex;gap:1.5rem;padding:1.25rem}
+aside{flex:1;background:#e8f0fe;padding:1rem;border-radius:var(--radius)}
+main{flex:3;display:grid;gap:1.5rem}
+
+h1,h2,h3{text-align:center;color:var(--primary)}
+ul{list-style:square inside}
+
+/* ===== Kartu produk ===== */
+.product,.produk-item{
+  background:var(--card);padding:1rem;border-radius:var(--radius);
+  box-shadow:var(--shadow);text-align:center
+}
+.product img,.produk-item img{height:200px;object-fit:cover;border-radius:var(--radius)}
+button,.btn{
+  background:var(--primary);color:#fff;border:0;border-radius:var(--radius);
+  padding:.6rem 1.2rem;cursor:pointer;font-weight:600
+}
+button:hover,.btn:hover{background:var(--primary-dark)}
+
+/* ===== Grid daftar produk (produk.html) ===== */
+.produk-container{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem
+}
+
+/* ===== Pita promo ===== */
+.marquee{background:var(--accent);padding:.6rem;font-weight:700;color:#333}
+
+/* ===== Responsif ===== */
+@media(max-width:768px){
+  .container{flex-direction:column}
+  nav{flex-wrap:wrap}
+}
